@@ -3,21 +3,40 @@
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
 
 buildscript {
-    configurations.configureEach {
-        resolutionStrategy.eachDependency {
-            when ("${requested.group}:${requested.name}") {
-                "org.bouncycastle:bcprov-jdk18on",
-                "org.bouncycastle:bcpkix-jdk18on",
-                "org.bouncycastle:bcutil-jdk18on",
-                -> useVersion("1.85")
-                "com.google.guava:guava" -> useVersion("33.7.2-jre")
-                "org.bitbucket.b_c:jose4j" -> useVersion("0.9.6")
-                "org.jdom:jdom2" -> useVersion("2.0.6.1")
-                "org.apache.commons:commons-lang3" -> useVersion("3.18.0")
-                "org.apache.httpcomponents:httpclient" -> useVersion("4.5.14")
+    dependencies {
+        constraints {
+            val bcReason = "Minimum patched version for transitive AGP 9.5.3 CVEs (CVE-2026-8763, CVE-2026-12860, CVE-2026-13506, CVE-2026-5588)"
+            add("classpath", "org.bouncycastle:bcprov-jdk18on") {
+                version { require("1.85") }
+                because(bcReason)
             }
-            if (requested.group == "org.bouncycastle" && requested.name.endsWith("-jdk18on")) {
-                because("Remediate transitive AGP 9.5.3 buildscript CVEs (CVE-2026-8763, CVE-2026-12860, CVE-2026-13506, CVE-2026-5588)")
+            add("classpath", "org.bouncycastle:bcpkix-jdk18on") {
+                version { require("1.85") }
+                because(bcReason)
+            }
+            add("classpath", "org.bouncycastle:bcutil-jdk18on") {
+                version { require("1.85") }
+                because(bcReason)
+            }
+            add("classpath", "com.google.guava:guava") {
+                version { require("33.7.2-jre") }
+                because("Minimum patched version for CVE-2026-102554")
+            }
+            add("classpath", "org.bitbucket.b_c:jose4j") {
+                version { require("0.9.6") }
+                because("Minimum patched version for CVE-2024-29371")
+            }
+            add("classpath", "org.jdom:jdom2") {
+                version { require("2.0.6.1") }
+                because("Minimum patched version for CVE-2021-33813")
+            }
+            add("classpath", "org.apache.commons:commons-lang3") {
+                version { require("3.18.0") }
+                because("Minimum patched version for CVE-2025-48924")
+            }
+            add("classpath", "org.apache.httpcomponents:httpclient") {
+                version { require("4.5.14") }
+                because("Minimum patched version for CVE-2020-13956")
             }
         }
     }
