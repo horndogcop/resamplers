@@ -26,17 +26,15 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: '9.9.4'
 
       - name: Check License Headers
-        run: gradle checkLicenseHeaders
+        run: ./gradlew checkLicenseHeaders
 
       - name: Run Multiplatform Tests
-        run: gradle jvmTest --info
+        run: ./gradlew jvmTest --info
 
       - name: Run Full Check
-        run: gradle check --info
+        run: ./gradlew check --info
 
       - name: Upload Test Report
         if: always()
