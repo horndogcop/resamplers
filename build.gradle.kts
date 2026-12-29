@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0 OR Unlicense
 
+import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
+
 plugins {
     kotlin("multiplatform") version "2.5.0"
+    id("com.android.kotlin.multiplatform.library") version "9.5.3"
 }
 
 group = "net.hordeslop"
@@ -23,6 +26,18 @@ kotlin {
     macosArm64()
     iosArm64()
     iosSimulatorArm64()
+    mingwX64()
+
+    targets.withType(KotlinMultiplatformAndroidLibraryTarget::class.java).configureEach {
+        namespace = "net.hordeslop.resamplers"
+        minSdk = 24
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 1
+            }
+        }
+        withHostTest {}
+    }
 
     sourceSets {
         commonMain.dependencies {
