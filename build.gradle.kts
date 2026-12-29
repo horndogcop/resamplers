@@ -2,6 +2,27 @@
 
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
 
+buildscript {
+    configurations.configureEach {
+        resolutionStrategy.eachDependency {
+            when ("${requested.group}:${requested.name}") {
+                "org.bouncycastle:bcprov-jdk18on",
+                "org.bouncycastle:bcpkix-jdk18on",
+                "org.bouncycastle:bcutil-jdk18on",
+                -> useVersion("1.85")
+                "com.google.guava:guava" -> useVersion("33.7.2-jre")
+                "org.bitbucket.b_c:jose4j" -> useVersion("0.9.6")
+                "org.jdom:jdom2" -> useVersion("2.0.6.1")
+                "org.apache.commons:commons-lang3" -> useVersion("3.18.0")
+                "org.apache.httpcomponents:httpclient" -> useVersion("4.5.14")
+            }
+            if (requested.group == "org.bouncycastle" && requested.name.endsWith("-jdk18on")) {
+                because("Remediate transitive AGP 9.5.3 buildscript CVEs (CVE-2026-8763, CVE-2026-12860, CVE-2026-13506, CVE-2026-5588)")
+            }
+        }
+    }
+}
+
 plugins {
     kotlin("multiplatform") version "2.5.0"
     id("com.android.kotlin.multiplatform.library") version "9.5.3"
