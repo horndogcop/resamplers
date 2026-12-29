@@ -47,6 +47,32 @@ All continuous filtering algorithms execute in **premultiplied linear RGB** to e
 
 ---
 
+## Installation (GitHub Packages)
+
+```kotlin
+// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/horndogcop/resamplers")
+            credentials {
+                username = providers.gradleProperty("gpr.user").orNull ?: System.getenv("GITHUB_ACTOR")
+                password = providers.gradleProperty("gpr.key").orNull ?: System.getenv("GITHUB_TOKEN")
+            }
+        }
+        mavenCentral()
+    }
+}
+
+// build.gradle.kts
+dependencies {
+    implementation("net.hordeslop:resamplers:0.1.0")
+}
+```
+
+---
+
 ## Quick Start
 
 ### Kotlin

@@ -5,10 +5,11 @@ import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
 plugins {
     kotlin("multiplatform") version "2.5.0"
     id("com.android.kotlin.multiplatform.library") version "9.5.3"
+    `maven-publish`
 }
 
 group = "net.hordeslop"
-version = "0.1.0"
+version = providers.gradleProperty("version").getOrElse("0.1.0")
 
 kotlin {
     jvmToolchain(21)
@@ -45,6 +46,42 @@ kotlin {
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
+        }
+    }
+}
+
+publishing {
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/horndogcop/resamplers")
+            credentials {
+                username = (findProperty("gpr.user") as String?) ?: System.getenv("GITHUB_ACTOR")
+                password = (findProperty("gpr.key") as String?) ?: System.getenv("GITHUB_TOKEN")
+            }
+        }
+    }
+
+    publications.withType<MavenPublication>().configureEach {
+        pom {
+            name.set("resamplers")
+            description.set("Zero-dependency Kotlin Multiplatform 2D image resampling and pixel-art scaling library.")
+            url.set("https://github.com/horndogcop/resamplers")
+            licenses {
+                license {
+                    name.set("Apache License, Version 2.0")
+                    url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
+                }
+                license {
+                    name.set("The Unlicense")
+                    url.set("https://unlicense.org/")
+                }
+            }
+            scm {
+                url.set("https://github.com/horndogcop/resamplers")
+                connection.set("scm:git:git://github.com/horndogcop/resamplers.git")
+                developerConnection.set("scm:git:ssh://github.com/horndogcop/resamplers.git")
+            }
         }
     }
 }
