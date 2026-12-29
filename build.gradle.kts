@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0 OR Unlicense
 
 plugins {
-    kotlin("multiplatform") version "2.3.0"
+    kotlin("multiplatform") version "2.5.0"
 }
 
 group = "net.hordeslop"
